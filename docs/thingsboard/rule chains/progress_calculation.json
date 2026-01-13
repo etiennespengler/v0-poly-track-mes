@@ -1,0 +1,216 @@
+{
+  "ruleChain": {
+    "name": "Progress Calculation",
+    "type": "CORE",
+    "firstRuleNodeId": null,
+    "root": false,
+    "debugMode": false,
+    "configuration": null,
+    "additionalInfo": {
+      "description": ""
+    }
+  },
+  "metadata": {
+    "version": 91,
+    "firstNodeIndex": 3,
+    "nodes": [
+      {
+        "type": "org.thingsboard.rule.engine.math.TbMathNode",
+        "name": "Calculate Process",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "operation": "CUSTOM",
+          "arguments": [
+            {
+              "type": "MESSAGE_METADATA",
+              "key": "cs_actual quantity",
+              "name": "x",
+              "defaultValue": null
+            },
+            {
+              "type": "MESSAGE_BODY",
+              "key": "quantity",
+              "name": "y",
+              "defaultValue": null
+            }
+          ],
+          "customFunction": "x+y",
+          "result": {
+            "type": "MESSAGE_METADATA",
+            "key": "cs_actual quantity",
+            "resultValuePrecision": 0,
+            "addToBody": false,
+            "addToMetadata": false
+          }
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 389,
+          "layoutY": 294
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.flow.TbRuleChainOutputNode",
+        "name": "Success",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "version": 0
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 907,
+          "layoutY": 535
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.flow.TbRuleChainOutputNode",
+        "name": "Failure",
+        "debugSettings": null,
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "version": 0
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 880,
+          "layoutY": 153
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.metadata.TbGetAttributesNode",
+        "name": "Get Attributes",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 1,
+        "configuration": {
+          "tellFailureIfAbsent": true,
+          "fetchTo": "METADATA",
+          "clientAttributeNames": [
+            "actual quantity"
+          ],
+          "latestTsKeyNames": [],
+          "serverAttributeNames": [],
+          "sharedAttributeNames": [],
+          "getLatestValueWithTs": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 221,
+          "layoutY": 212
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.telemetry.TbMsgAttributesNode",
+        "name": "Save Actual Quantity",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 3,
+        "configuration": {
+          "processingSettings": {
+            "type": "ON_EVERY_MESSAGE"
+          },
+          "scope": "CLIENT_SCOPE",
+          "notifyDevice": false,
+          "sendAttributesUpdatedNotification": false,
+          "updateAttributesOnlyOnValueChange": false
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 729,
+          "layoutY": 454
+        }
+      },
+      {
+        "type": "org.thingsboard.rule.engine.transform.TbTransformMsgNode",
+        "name": "Message Transform",
+        "debugSettings": {
+          "failuresEnabled": false,
+          "allEnabled": false,
+          "allEnabledUntil": 0
+        },
+        "singletonMode": false,
+        "queueName": null,
+        "configurationVersion": 0,
+        "configuration": {
+          "scriptLang": "JS",
+          "jsScript": "return {\r\n  msgType: 'POST_ATTRIBUTES_REQUEST',\r\n  metadata: metadata,\r\n  msg: {\r\n      \"actual quantity\": metadata[\"cs_actual quantity\"]\r\n  }\r\n};",
+          "tbelScript": "// Build a new message that looks like a POST_ATTRIBUTES_REQUEST\r\nreturn {\r\n  msgType: 'POST_ATTRIBUTES_REQUEST',\r\n  metadata: metadata,\r\n  msg: JSON.stringify({\r\n    actual_quantity: msg.actual_quantity\r\n  })\r\n};\r\n"
+        },
+        "additionalInfo": {
+          "description": "",
+          "layoutX": 557,
+          "layoutY": 374
+        }
+      }
+    ],
+    "connections": [
+      {
+        "fromIndex": 0,
+        "toIndex": 2,
+        "type": "Failure"
+      },
+      {
+        "fromIndex": 0,
+        "toIndex": 5,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 3,
+        "toIndex": 0,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 3,
+        "toIndex": 2,
+        "type": "Failure"
+      },
+      {
+        "fromIndex": 4,
+        "toIndex": 1,
+        "type": "Success"
+      },
+      {
+        "fromIndex": 4,
+        "toIndex": 2,
+        "type": "Failure"
+      },
+      {
+        "fromIndex": 5,
+        "toIndex": 2,
+        "type": "Failure"
+      },
+      {
+        "fromIndex": 5,
+        "toIndex": 4,
+        "type": "Success"
+      }
+    ],
+    "ruleChainConnections": null
+  }
+}

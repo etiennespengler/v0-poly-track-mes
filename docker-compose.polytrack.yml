@@ -1,0 +1,37 @@
+# Docker Compose configuration for PolyTrack with Supabase local stack
+version: "3.8"
+
+services:
+  polytrack:
+    build: .
+    container_name: polytrack-app
+    ports:
+      - "3000:3000"
+    environment:
+      # Supabase Configuration - connects to local Supabase stack
+      NEXT_PUBLIC_SUPABASE_URL: http://kong:8000
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY: ${SERVICE_ROLE_KEY}
+      
+      # ThingsBoard Configuration
+      NEXT_PUBLIC_THINGSBOARD_API_URL: http://thingsboard-ce:8080
+      NEXT_PUBLIC_THINGSBOARD_HOST: thingsboard-ce
+      NEXT_PUBLIC_THINGSBOARD_PORT: 8080
+      THINGSBOARD_USERNAME: tenant@thingsboard.org
+      THINGSBOARD_PASSWORD: tenant
+      THINGSBOARD_DASHBOARD_ID: ${THINGSBOARD_DASHBOARD_ID:-}
+      
+      # MQTT Configuration
+      MQTT_BROKER_URL: mqtt://mqtt:1883
+      
+      # App Configuration
+      PORT: 3000
+    depends_on:
+      - kong
+    restart: unless-stopped
+    networks:
+      - shared-network
+
+networks:
+  shared-network:
+    external: true

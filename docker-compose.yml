@@ -1,0 +1,32 @@
+version: "3.8"
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    depends_on:
+      - mqtt
+    networks:
+      - shared-network
+    env_file:
+      - .env.local
+
+  mqtt:
+    image: eclipse-mosquitto:2
+    container_name: mqtt_broker
+    ports:
+      - "1884:1883"   # MQTT Standard-Port
+      - "9001:9001"   # WebSocket-Port (optional)
+    volumes:
+      - ./mosquitto_conf:/mosquitto/config
+      - ./mosquitto_data:/mosquitto/data
+      - ./mosquitto_log:/mosquitto/log
+    networks:
+      - shared-network
+
+networks:
+  shared-network:
+    external: true

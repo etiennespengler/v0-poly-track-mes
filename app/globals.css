@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+/* PolyTrack MES Application Styles */
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.197 0.057 265.755);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.197 0.057 265.755);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.197 0.057 265.755);
+  --primary: oklch(0.244 0.058 265.755);
+  --primary-foreground: oklch(0.985 0.002 264.542);
+  --secondary: oklch(0.962 0.002 264.542);
+  --secondary-foreground: oklch(0.244 0.058 265.755);
+  --muted: oklch(0.962 0.002 264.542);
+  --muted-foreground: oklch(0.543 0.029 256.788);
+  --accent: oklch(0.962 0.002 264.542);
+  --accent-foreground: oklch(0.244 0.058 265.755);
+  --destructive: oklch(0.695 0.191 27.325);
+  --destructive-foreground: oklch(0.985 0.002 264.542);
+  --border: oklch(0.921 0.013 264.542);
+  --input: oklch(0.921 0.013 264.542);
+  --ring: oklch(0.197 0.057 265.755);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: oklch(0.197 0.057 265.755);
+  --foreground: oklch(0.985 0.002 264.542);
+  --card: oklch(0.197 0.057 265.755);
+  --card-foreground: oklch(0.985 0.002 264.542);
+  --popover: oklch(0.197 0.057 265.755);
+  --popover-foreground: oklch(0.985 0.002 264.542);
+  --primary: oklch(0.985 0.002 264.542);
+  --primary-foreground: oklch(0.244 0.058 265.755);
+  --secondary: oklch(0.278 0.041 265.755);
+  --secondary-foreground: oklch(0.985 0.002 264.542);
+  --muted: oklch(0.278 0.041 265.755);
+  --muted-foreground: oklch(0.713 0.028 256.788);
+  --accent: oklch(0.278 0.041 265.755);
+  --accent-foreground: oklch(0.985 0.002 264.542);
+  --destructive: oklch(0.407 0.138 27.325);
+  --destructive-foreground: oklch(0.985 0.002 264.542);
+  --border: oklch(0.278 0.041 265.755);
+  --input: oklch(0.278 0.041 265.755);
+  --ring: oklch(0.857 0.017 256.788);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* Replaced @apply with direct CSS to avoid utility class resolution issues */
+@layer base {
+  * {
+    border-color: var(--border);
+    outline-color: color-mix(in oklab, var(--ring) 50%, transparent);
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+}
+
+/* Gantt chart custom styles */
+.gantt_task_collision {
+  background-color: #ff6b6b !important;
+  border-color: #ff4757 !important;
+}
+
+.gantt_task_collision .gantt_task_progress {
+  background-color: #ff4757 !important;
+}
